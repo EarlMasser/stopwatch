@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Michroma&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=change_circle" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=stop_circle" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=play_circle" />
+    <title>Stopwatch</title>
+    <style>
+        body {
+            font-family: "Michroma", sans-serif;
+            font-weight: 400;
+            font-style: normal;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #101214;
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 20px;
+            opacity: 0.9;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        #display {
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            font-size: 1em;
+            cursor: pointer;
+        }
+
+        button span {
+            vertical-align: middle;
+            font-size: 1em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>STOPWATCH</h1>
+        <div id="display">
+            <span id="minutes">00</span>:<span id="seconds">00</span>:<span id="milliseconds">00</span>
+        </div>
+        <button id="startBtn" onclick="startTimer()"><span class="material-symbols-outlined">&#xe1c4</span></button>
+        <button id="stopBtn" onclick="stopTimer()"><span class="material-symbols-outlined">&#xef71</span></button>
+        <button id="resetBtn" onclick="resetTimer()"><span class="material-symbols-outlined">&#xe2e7</span></button>
+    </div>
+</body>
+
+<script>
+    window.onload = function() {
+        let minutes = 0;
+        let seconds = 0;
+        let milliseconds = 0;
+        let interval;
+
+        const minutesDisplay = document.getElementById('minutes');
+        const secondsDisplay = document.getElementById('seconds');
+        const millisecondsDisplay = document.getElementById('milliseconds');
+        const startBtn = document.getElementById('startBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const resetBtn = document.getElementById('resetBtn');
+
+        function updateDisplay() {
+            milliseconds++;
+            if (milliseconds >= 100) {
+                milliseconds = 0;
+                seconds++;
+            }
+            if (seconds >= 60) {
+                seconds = 0;
+                minutes++;
+            }
+
+            minutesDisplay.textContent = String(minutes).padStart(2, '0');
+            secondsDisplay.textContent = String(seconds).padStart(2, '0');
+            millisecondsDisplay.textContent = String(milliseconds).padStart(2, '0');
+        }
+
+        startBtn.onclick = function() {
+            if (!interval) {
+                interval = setInterval(updateDisplay, 10);
+            }
+        };
+
+        stopBtn.onclick = function() {
+            clearInterval(interval);
+            interval = null;
+        };
+
+        resetBtn.onclick = function() {
+            clearInterval(interval);
+            interval = null;
+            minutes = 0;
+            seconds = 0;
+            milliseconds = 0;
+            minutesDisplay.textContent = '00';
+            secondsDisplay.textContent = '00';
+            millisecondsDisplay.textContent = '00';
+        };
+    };
+</script>
+</html>
